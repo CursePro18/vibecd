@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Two Files</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-900 min-h-screen" style="background: linear-gradient(135deg, #0f1419 0%, #1a202c 50%, #2d3748 100%);">
+    <div class="container mx-auto px-6 py-8 max-w-6xl">
+        <div class="text-center mb-8 animate-float-up">
+            <h1 class="text-4xl font-bold glow-text-primary mb-4">Compare Two Files</h1>
+            <p class="text-xl glow-text-secondary">Compare data across two systems with Schema and Data Mapping</p>
+        </div>
+
+        <div class="neo-container p-8 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6 gap-4">
+                <h2 class="text-3xl font-semibold glow-text-accent" data-text="📁 Upload Files">📁 Upload Files</h2>
+                
+                <!-- Compact Configuration Options -->
+                <div class="flex flex-wrap items-center gap-6 text-sm">
+                    <label class="flex items-center space-x-2 cursor-pointer group">
+                        <input type="checkbox" id="ignoreSpaces" class="neo-checkbox scale-75">
+                        <span class="text-gray-300 group-hover:text-cyan-300 transition-colors">Ignore spaces</span>
+                    </label>
+                    <label class="flex items-center space-x-2 cursor-pointer group">
+                        <input type="checkbox" id="caseInsensitive" class="neo-checkbox scale-75">
+                        <span class="text-gray-300 group-hover:text-cyan-300 transition-colors">Case-insensitive</span>
+                    </label>
+                </div>
+            </div>
+            
+
+            
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Column 1: Schema Files (Schema File 1 + Schema File 2) -->
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <h3 class="text-xl font-semibold text-glow-cyan mb-4 pb-3 border-b-2 border-cyan-400/40">
+                            📊 Schema Files
+                        </h3>
+                    </div>
+                    
+                    <!-- Schema File 1 -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload" data-step="1">
+                            <div class="text-cyan-400 text-3xl mb-3">📊</div>
+                            <h3 class="font-semibold text-gray-200 text-lg mb-2">Schema File 1</h3>
+                            <p class="text-sm text-gray-400 mb-3">(.xlsx format)</p>
+                            <div class="file-status text-sm font-medium text-yellow-400" data-status="pending">Enter the Path</div>
+                            <input type="file" class="hidden" accept=".xlsx" data-file="schema1">
+                            
+                            <!-- File path input option -->
+                            <div class="mt-4 pt-4 border-t border-gray-600">
+                                <label class="block text-xs text-gray-400 mb-2">Or enter file path:</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" 
+                                           class="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-gray-300 text-sm placeholder-gray-500 min-w-0"
+                                           placeholder="File will appear here after selection"
+                                           data-path-input="schema1">
+                                    <button type="button" 
+                                            class="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm rounded transition-colors whitespace-nowrap flex-shrink-0"
+                                            data-path-load="schema1">
+                                        Browse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schema File 2 -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload" data-step="2">
+                            <div class="text-cyan-400 text-3xl mb-3">📊</div>
+                            <h3 class="font-semibold text-gray-200 text-lg mb-2">Schema File 2</h3>
+                            <p class="text-sm text-gray-400 mb-3">(.xlsx format)</p>
+                            <div class="file-status text-sm font-medium text-yellow-400" data-status="pending">Enter the Path</div>
+                            <input type="file" class="hidden" accept=".xlsx" data-file="schema2">
+                            
+                            <!-- File path input option -->
+                            <div class="mt-4 pt-4 border-t border-gray-600">
+                                <label class="block text-xs text-gray-400 mb-2">Or enter file path:</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" 
+                                           class="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-gray-300 text-sm placeholder-gray-500 min-w-0"
+                                           placeholder="File will appear here after selection"
+                                           data-path-input="schema2">
+                                    <button type="button" 
+                                            class="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white text-sm rounded transition-colors whitespace-nowrap flex-shrink-0"
+                                            data-path-load="schema2">
+                                        Browse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Data Files (Data File 1 + Data File 2) -->
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <h3 class="text-xl font-semibold text-glow-green mb-4 pb-3 border-b-2 border-green-400/40">
+                            📄 Data Files
+                        </h3>
+                    </div>
+
+                    <!-- Data File 1 -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload" data-step="3">
+                            <div class="text-green-400 text-3xl mb-3">📄</div>
+                            <h3 class="font-semibold text-gray-200 text-lg mb-2">Data File 1</h3>
+                            <p class="text-sm text-gray-400 mb-3">(.csv/.txt format)</p>
+                            <div class="file-status text-sm font-medium text-yellow-400" data-status="pending">Enter the Path</div>
+                            <input type="file" class="hidden" accept=".csv,.txt" data-file="data1">
+                            
+                            <!-- File path input option -->
+                            <div class="mt-4 pt-4 border-t border-gray-600">
+                                <label class="block text-xs text-gray-400 mb-2">Or enter file path:</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" 
+                                           class="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-gray-300 text-sm placeholder-gray-500 min-w-0"
+                                           placeholder="File will appear here after selection"
+                                           data-path-input="data1">
+                                    <button type="button" 
+                                            class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition-colors whitespace-nowrap flex-shrink-0"
+                                            data-path-load="data1">
+                                        Browse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data File 2 -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload" data-step="4">
+                            <div class="text-green-400 text-3xl mb-3">📄</div>
+                            <h3 class="font-semibold text-gray-200 text-lg mb-2">Data File 2</h3>
+                            <p class="text-sm text-gray-400 mb-3">(.csv/.txt format)</p>
+                            <div class="file-status text-sm font-medium text-yellow-400" data-status="pending">Enter the Path</div>
+                            <input type="file" class="hidden" accept=".csv,.txt" data-file="data2">
+                            
+                            <!-- File path input option -->
+                            <div class="mt-4 pt-4 border-t border-gray-600">
+                                <label class="block text-xs text-gray-400 mb-2">Or enter file path:</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" 
+                                           class="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-gray-300 text-sm placeholder-gray-500 min-w-0"
+                                           placeholder="File will appear here after selection"
+                                           data-path-input="data2">
+                                    <button type="button" 
+                                            class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded transition-colors whitespace-nowrap flex-shrink-0"
+                                            data-path-load="data2">
+                                        Browse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 3: Data Mapping Files + Action Panel -->
+                <div class="space-y-6">
+                    <div class="text-center">
+                        <h3 class="text-xl font-semibold text-glow-purple mb-4 pb-3 border-b-2 border-purple-400/40">
+                            🔗 Data Mapping & Action
+                        </h3>
+                    </div>
+
+                    <!-- Data Mapping File -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload" data-step="5">
+                            <div class="text-purple-400 text-3xl mb-3">🔗</div>
+                            <h3 class="font-semibold text-gray-200 text-lg mb-2">Data Mapping File</h3>
+                            <p class="text-sm text-gray-400 mb-3">(.xlsx format)</p>
+                            <div class="file-status text-sm font-medium text-yellow-400" data-status="pending">Enter the Path</div>
+                            <input type="file" class="hidden" accept=".xlsx" data-file="mapping">
+                            
+                            <!-- File path input option -->
+                            <div class="mt-4 pt-4 border-t border-gray-600">
+                                <label class="block text-xs text-gray-400 mb-2">Or enter file path:</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" 
+                                           class="flex-1 bg-gray-700 border border-gray-600 rounded px-3 py-2 text-gray-300 text-sm placeholder-gray-500 min-w-0"
+                                           placeholder="File will appear here after selection"
+                                           data-path-input="mapping">
+                                    <button type="button" 
+                                            class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm rounded transition-colors whitespace-nowrap flex-shrink-0"
+                                            data-path-load="mapping">
+                                        Browse
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Panel -->
+                    <div class="file-upload-container">
+                        <div class="neo-upload bg-gradient-to-br from-blue-900/30 to-indigo-900/30 border-blue-400/40" style="min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                            <div class="text-blue-400 text-3xl mb-3">🔍</div>
+                            <button id="compareBtn" class="neo-button text-lg py-3 px-8 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                🔍 Compare Files
+                            </button>
+                            <p class="text-sm text-gray-400 mt-3 text-center">Click to compare all uploaded files</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="summarySection" class="neo-container p-8 mb-8 hidden">
+            <h2 class="text-3xl font-semibold glow-text-accent mb-8 text-center" data-text="📊 Comparison Summary">📊 Comparison Summary</h2>
+            
+            <!-- Glowing Button Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                
+                <!-- Total Rows Button -->
+                <div class="summary-button-container">
+                    <div class="summary-button bg-gradient-to-br from-cyan-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 shadow-cyan-500/50">
+                        <div class="summary-icon">📊</div>
+                        <div class="summary-label">Total Rows</div>
+                        <div class="summary-value" id="totalRows">0</div>
+                    </div>
+                </div>
+                
+                <!-- Matched Rows Button -->
+                <div class="summary-button-container">
+                    <div class="summary-button bg-gradient-to-br from-green-600 to-emerald-700 hover:from-green-500 hover:to-emerald-600 shadow-green-500/50">
+                        <div class="summary-icon">✅</div>
+                        <div class="summary-label">Matched</div>
+                        <div class="summary-value" id="matchedRows">0</div>
+                    </div>
+                </div>
+                
+                <!-- Mismatched Rows Button -->
+                <div class="summary-button-container">
+                    <div class="summary-button bg-gradient-to-br from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 shadow-red-500/50">
+                        <div class="summary-icon">❌</div>
+                        <div class="summary-label">Mismatched</div>
+                        <div class="summary-value" id="mismatchedRows">0</div>
+                    </div>
+                </div>
+                
+                <!-- Accuracy Button -->
+                <div class="summary-button-container">
+                    <div class="summary-button bg-gradient-to-br from-yellow-600 to-orange-700 hover:from-yellow-500 hover:to-orange-600 shadow-yellow-500/50">
+                        <div class="summary-icon">🎯</div>
+                        <div class="summary-label">Accuracy</div>
+                        <div class="summary-value" id="accuracyPercentage">0%</div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div id="swappedRowsSection" class="neo-container p-8 mb-8 hidden">
+            <h2 class="text-3xl font-semibold glow-text-accent mb-6" data-text="🔄 Swapped Rows">🔄 Swapped Rows</h2>
+            <p class="text-gray-300 text-lg mb-6">Rows that appear in different positions between the two files:</p>
+            
+            <div class="overflow-x-auto rounded-xl border border-gray-600">
+                <table class="neo-table min-w-full">
+                    <thead>
+                        <tr>
+                            <th class="neo-table th">Key Value</th>
+                            <th class="neo-table th">File 1 Row</th>
+                            <th class="neo-table th">File 2 Row</th>
+                            <th class="neo-table th">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="swappedRowsTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="resultsSection" class="neo-container p-6 mb-6 hidden">
+            <h2 class="text-2xl font-semibold glow-text-accent mb-4" data-text="📊 All Data Files">📊 All Data Files</h2>
+            <p class="text-gray-300 text-sm mb-4">Complete data from both files in a single view:</p>
+            
+            <div id="successMessage" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-8 rounded-2xl text-center hidden shadow-2xl border border-green-400/30" style="box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), 0 0 60px rgba(16, 185, 129, 0.2);">
+                <div class="text-5xl mb-4">🎉</div>
+                <div class="text-2xl font-bold mb-2">All rows match perfectly!</div>
+                <div class="text-lg opacity-90">No discrepancies found in the data comparison.</div>
+            </div>
+
+            <!-- Column Selection for Intermediate Comparison -->
+            <div id="columnSelectionPanel" class="neo-container p-6 mb-8 hidden">
+                <h2 class="text-2xl font-semibold glow-text-accent mb-4" data-text="🔍 Intermediate Comparison Setup">🔍 Intermediate Comparison Setup</h2>
+                <div class="mb-4">
+                    <p class="text-gray-300 mb-4">Select specific columns from your mapping sheet to focus your comparison analysis:</p>
+                    <div id="availableColumnsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                        <!-- Column checkboxes will be populated by JavaScript -->
+                    </div>
+                    <div class="flex gap-4">
+                        <button id="selectAllColumnsBtn" class="neo-button bg-blue-600 hover:bg-blue-700">
+                            ✅ Select All
+                        </button>
+                        <button id="clearColumnsBtn" class="neo-button bg-gray-600 hover:bg-gray-700">
+                            ❌ Clear All
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side-by-side comparison layout -->
+            <div id="sideBySideComparison" class="hidden">
+                <!-- Simple header -->
+                <div class="mb-4 text-center">
+                    <span class="text-xl font-semibold text-cyan-300">📊 File Comparison Results</span>
+                </div>
+                
+                <!-- Download Button for Comparison Results -->
+                <div class="text-center mb-4">
+                    <button id="downloadComparisonBtn" class="neo-button text-sm py-2 px-4" style="background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);">
+                        💾 Download Results (Excel)
+                    </button>
+                </div>
+
+                <!-- Main comparison grid -->
+                <div class="grid grid-cols-1 gap-4">
+
+                    <!-- File 1 Column (Full Width) -->
+                    <div class="bg-gradient-to-br from-cyan-900/20 to-blue-900/20 rounded-lg border border-cyan-400/40 overflow-hidden">
+                        <!-- File 1 Header (Sticky) -->
+                        <div class="sticky top-0 z-20 bg-gradient-to-r from-cyan-600/90 to-blue-600/90 backdrop-blur-sm">
+                            <div class="px-3 py-1 border-b border-cyan-400/30">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-lg">📊</span>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-cyan-300">Joint File Comparison</h4>
+                                            <p class="text-xs text-cyan-200/80" id="file1Stats">Loading...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Sticky column headers -->
+                            <div class="overflow-x-hidden">
+                                <div id="file1Headers" class="w-full bg-cyan-800/40">
+                                    <!-- Headers will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- File 1 Data (Scrollable) -->
+                        <div id="file1ScrollArea" class="comparison-container overflow-x-hidden overflow-y-auto max-h-screen bg-gray-900/50" style="max-height: calc(100vh - 280px);">
+                            <div id="file1Data" class="w-full">
+                                <!-- Data rows will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File 2 Column (Hidden) -->
+                    <div id="file2Panel" class="bg-gradient-to-br from-green-900/20 to-emerald-900/20 rounded-lg border border-green-400/40 overflow-hidden hidden">
+                        <!-- File 2 Header (Sticky) -->
+                        <div class="sticky top-0 z-20 bg-gradient-to-r from-green-600/90 to-emerald-600/90 backdrop-blur-sm">
+                            <div class="px-4 py-3 border-b border-green-400/30">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">📄</span>
+                                        <div>
+                                            <h4 class="text-lg font-semibold text-green-300">File 2</h4>
+                                            <p class="text-xs text-green-200/80" id="file2Stats">Loading...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Sticky column headers -->
+                            <div class="overflow-x-auto">
+                                <div id="file2Headers" class="min-w-full bg-green-800/30">
+                                    <!-- Headers will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- File 2 Data (Scrollable) -->
+                        <div id="file2ScrollArea" class="overflow-x-auto overflow-y-auto max-h-96 bg-gray-900/50">
+                            <div id="file2Data" class="min-w-full">
+                                <!-- Data rows will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultsTable">
+                <!-- This will be dynamically populated with the old table format as fallback -->
+            </div>
+        </div>
+
+        <div id="downloadSection" class="neo-container p-8 mb-8 hidden">
+            <h2 class="text-3xl font-semibold glow-text-accent mb-6" data-text="💾 Download Results">💾 Download Results</h2>
+            <div class="flex flex-col sm:flex-row gap-6">
+                <button id="downloadMismatchedBtn" class="neo-button text-lg py-4 px-8" style="background: linear-gradient(135deg, #ef4444 0%, #ec4899 100%);">
+                    📊 Download Comparison Results (Excel)
+                </button>
+                <button id="downloadComparedBtn" class="neo-button text-lg py-4 px-8" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    📄 Download Compared File (CSV)
+                </button>
+            </div>
+        </div>
+
+        <div id="intermediateSummarySection" class="neo-container p-8 mb-8 hidden">
+            <h2 class="text-3xl font-semibold glow-text-accent mb-6" data-text="📊 Intermediate Comparison Summary">📊 Intermediate Comparison Summary</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="neo-stat text-glow-cyan">
+                    <div class="neo-stat-number text-blue-400" id="intermediateTotalRows">0</div>
+                    <div class="neo-stat-label">Total Compared</div>
+                </div>
+                <div class="neo-stat text-glow-green">
+                    <div class="neo-stat-number text-green-400" id="intermediateMatchedRows">0</div>
+                    <div class="neo-stat-label">Matching Rows</div>
+                </div>
+                <div class="neo-stat text-glow-red">
+                    <div class="neo-stat-number text-red-400" id="intermediateMismatchedRows">0</div>
+                    <div class="neo-stat-label">Differences Found</div>
+                </div>
+                <div class="neo-stat text-glow-purple">
+                    <div class="neo-stat-number text-purple-400" id="intermediateMatchPercentage">0%</div>
+                    <div class="neo-stat-label">Match Accuracy</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="intermediateResultsSection" class="neo-container p-6 mb-6 hidden">
+            <h2 class="text-2xl font-semibold glow-text-accent mb-4" data-text="🔄 All Intermediate Data">🔄 All Intermediate Data</h2>
+            <p class="text-gray-300 text-sm mb-4">Complete data from both intermediate files in a single view:</p>
+            
+            <div id="intermediateSuccessMessage" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-8 rounded-2xl text-center hidden shadow-2xl border border-green-400/30" style="box-shadow: 0 0 30px rgba(16, 185, 129, 0.4), 0 0 60px rgba(16, 185, 129, 0.2);">
+                <div class="text-5xl mb-4">🎉</div>
+                <div class="text-2xl font-bold mb-2">All intermediate files match perfectly!</div>
+                <div class="text-lg opacity-90">No discrepancies found in the intermediate comparison.</div>
+            </div>
+
+            <div id="intermediateResultsTable">
+                <!-- This will be dynamically populated with the intermediate data tables -->
+            </div>
+        </div>
+
+        <div id="intermediateDownloadSection" class="neo-container p-8 mb-8 hidden">
+            <h2 class="text-3xl font-semibold glow-text-accent mb-6" data-text="💾 Download Intermediate Results">💾 Download Intermediate Results</h2>
+            <div class="flex flex-col sm:flex-row gap-6">
+                <button id="downloadIntermediateBtn" class="neo-button text-lg py-4 px-8" style="background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);">
+                    📊 Download Intermediate Comparison (Excel)
+                </button>
+                <button id="downloadIntermediateFilesBtn" class="neo-button text-lg py-4 px-8" style="background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);">
+                    📄 Download Intermediate Files (Excel)
+                </button>
+            </div>
+        </div>
+
+        <div id="loadingOverlay" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center z-50 hidden">
+            <div class="neo-container p-12 text-center max-w-md">
+                <div class="neo-loader mx-auto mb-8"></div>
+                <div class="text-2xl font-bold glow-text-primary mb-4">Processing files...</div>
+                <div class="text-lg text-gray-400">This may take a few moments for large files</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

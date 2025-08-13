@@ -1,0 +1,1730 @@
+/*
+ * Google Fonts: Inter for a professional and clean look
+ */
+ @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+ /*
+  * ======================================================================
+  * Advanced Dark Theme Variables
+  * ======================================================================
+  */
+ :root {
+     /* Dark Background Gradients */
+     --primary-bg: linear-gradient(135deg, #0f1419 0%, #1a202c 50%, #2d3748 100%);
+     --secondary-bg: linear-gradient(145deg, #1e293b 0%, #334155 100%);
+     --tertiary-bg: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+     
+     /* Glow Colors */
+     --primary-glow: #00d4ff;
+     --secondary-glow: #7c3aed;
+     --success-glow: #10b981;
+     --warning-glow: #f59e0b;
+     --error-glow: #ef4444;
+     
+     /* Enhanced Glow Effects */
+     --neon-cyan: rgba(0, 212, 255, 0.6);
+     --neon-purple: rgba(124, 58, 237, 0.6);
+     --neon-green: rgba(16, 185, 129, 0.6);
+     --neon-blue: rgba(59, 130, 246, 0.6);
+     --neon-pink: rgba(236, 72, 153, 0.6);
+     
+     /* Text Colors */
+     --text-primary: #f8fafc;
+     --text-secondary: #e2e8f0;
+     --text-muted: #94a3b8;
+     --text-accent: var(--primary-glow);
+     
+     /* Advanced Shadows */
+     --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+     --shadow-deep: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+     --shadow-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Base Styles
+  * ======================================================================
+  */
+ * {
+     box-sizing: border-box;
+ }
+ 
+ *::before,
+ *::after {
+     box-sizing: inherit;
+ }
+ 
+ html {
+     scroll-behavior: smooth;
+     overflow-x: hidden;
+ }
+ 
+ body {
+     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+     background: var(--primary-bg);
+     color: var(--text-primary);
+     margin: 0;
+     padding: 0;
+     min-height: 100vh;
+     overflow-x: hidden;
+     line-height: 1.6;
+     font-weight: 400;
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
+ }
+ 
+ body::before {
+     content: '';
+     position: fixed;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background: 
+         radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+         radial-gradient(ellipse 80% 50% at 50% 120%, rgba(124, 58, 237, 0.15) 0%, transparent 50%);
+     pointer-events: none;
+     z-index: -1;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Typography with Glowing Effects
+  * ======================================================================
+  */
+ .glow-text-primary {
+     color: var(--primary-glow);
+     text-shadow: 
+         0 0 5px var(--neon-cyan),
+         0 0 10px var(--neon-cyan),
+         0 0 20px var(--neon-cyan),
+         0 0 40px var(--neon-cyan);
+     animation: textPulse 3s ease-in-out infinite;
+     font-weight: 700;
+     letter-spacing: -0.02em;
+ }
+ 
+ .glow-text-secondary {
+     color: var(--text-secondary);
+     text-shadow: 
+         0 0 3px var(--neon-cyan),
+         0 0 6px rgba(0, 212, 255, 0.3);
+     font-weight: 500;
+ }
+ 
+ .glow-text-accent {
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     -webkit-background-clip: text;
+     background-clip: text;
+     -webkit-text-fill-color: transparent;
+     text-shadow: none;
+     font-weight: 600;
+     position: relative;
+ }
+ 
+ .glow-text-accent::after {
+     content: attr(data-text);
+     position: absolute;
+     top: 0;
+     left: 0;
+     z-index: -1;
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     -webkit-background-clip: text;
+     background-clip: text;
+     -webkit-text-fill-color: transparent;
+     filter: blur(8px);
+     opacity: 0.7;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Container Styling
+  * ======================================================================
+  */
+ .neo-container {
+     background: var(--secondary-bg);
+     backdrop-filter: blur(20px);
+     border-radius: 24px;
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     box-shadow: 
+         var(--shadow-deep),
+         var(--shadow-glow),
+         var(--shadow-inset);
+     position: relative;
+     overflow: hidden;
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ 
+ .neo-container::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     height: 1px;
+     background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+     opacity: 0.5;
+ }
+ 
+ .neo-container:hover {
+     transform: translateY(-8px);
+     box-shadow: 
+         0 35px 70px -12px rgba(0, 0, 0, 0.9),
+         0 0 30px var(--neon-cyan),
+         0 0 60px rgba(0, 212, 255, 0.2),
+         var(--shadow-inset);
+     border-color: rgba(0, 212, 255, 0.3);
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Button Styling
+  * ======================================================================
+  */
+ .neo-button {
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     border: none;
+     border-radius: 16px;
+     padding: 16px 32px;
+     font-family: inherit;
+     font-weight: 600;
+     font-size: 16px;
+     color: #ffffff;
+     cursor: pointer;
+     position: relative;
+     overflow: hidden;
+     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+     box-shadow: 
+         0 8px 32px rgba(0, 212, 255, 0.3),
+         0 0 0 1px rgba(255, 255, 255, 0.1);
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+ }
+ 
+ .neo-button::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+     transition: left 0.5s;
+ }
+ 
+ .neo-button:hover::before {
+     left: 100%;
+ }
+ 
+ .neo-button:hover {
+     transform: translateY(-2px) scale(1.02);
+     box-shadow: 
+         0 12px 48px rgba(0, 212, 255, 0.4),
+         0 0 20px var(--neon-cyan),
+         0 0 40px rgba(0, 212, 255, 0.3),
+         0 0 0 1px rgba(255, 255, 255, 0.2);
+ }
+ 
+ .neo-button:active {
+     transform: translateY(0) scale(0.98);
+ }
+ 
+ .neo-button:disabled {
+     background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+     color: #9ca3af;
+     cursor: not-allowed;
+     box-shadow: none;
+     transform: none;
+ }
+ 
+ .neo-button:disabled::before {
+     display: none;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced File Upload Styling
+  * ======================================================================
+  */
+ .neo-upload {
+     background: var(--tertiary-bg);
+     border: 2px dashed rgba(0, 212, 255, 0.3);
+     border-radius: 20px;
+     padding: 32px 24px;
+     text-align: center;
+     position: relative;
+     overflow: hidden;
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+     cursor: pointer;
+ }
+ 
+ .neo-upload::before {
+     content: '';
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     width: 0;
+     height: 0;
+     background: radial-gradient(circle, var(--neon-cyan) 0%, transparent 70%);
+     opacity: 0;
+     transform: translate(-50%, -50%);
+     transition: all 0.4s ease;
+     border-radius: 50%;
+ }
+ 
+ .neo-upload:hover::before {
+     width: 300px;
+     height: 300px;
+     opacity: 0.1;
+ }
+ 
+ .neo-upload:hover {
+     border-color: var(--primary-glow);
+     transform: translateY(-4px);
+     box-shadow: 
+         0 20px 40px rgba(0, 0, 0, 0.4),
+         0 0 20px var(--neon-cyan);
+ }
+ 
+ .neo-upload.active {
+     border-color: var(--success-glow);
+     background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.05) 100%);
+     box-shadow: 0 0 20px var(--neon-green);
+ }
+ 
+ .neo-upload.disabled {
+     opacity: 0.5;
+     cursor: not-allowed;
+     border-style: dotted;
+     transform: none;
+     background: rgba(55, 65, 81, 0.3);
+ }
+ 
+ .neo-upload.disabled:hover {
+     border-color: rgba(0, 212, 255, 0.3);
+     transform: none;
+     box-shadow: none;
+ }
+ 
+ .neo-upload.disabled:hover::before {
+     width: 0;
+     height: 0;
+     opacity: 0;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Statistics Cards
+  * ======================================================================
+  */
+ .neo-stat {
+     background: var(--tertiary-bg);
+     border-radius: 20px;
+     padding: 24px;
+     text-align: center;
+     position: relative;
+     overflow: hidden;
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ 
+ .neo-stat::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: -100%;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+     transition: left 0.6s;
+ }
+ 
+ .neo-stat:hover::before {
+     left: 100%;
+ }
+ 
+ .neo-stat:hover {
+     transform: translateY(-8px) scale(1.05);
+     box-shadow: 
+         0 20px 40px rgba(0, 0, 0, 0.3),
+         0 0 20px currentColor;
+ }
+ 
+ .neo-stat-number {
+     font-size: 2.5rem;
+     font-weight: 800;
+     margin-bottom: 8px;
+     text-shadow: 
+         0 0 10px currentColor,
+         0 0 20px currentColor,
+         0 0 30px currentColor;
+     animation: numberGlow 2s ease-in-out infinite alternate;
+ }
+ 
+ .neo-stat-label {
+     font-size: 0.875rem;
+     color: var(--text-muted);
+     font-weight: 500;
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Table Styling
+  * ======================================================================
+  */
+ .neo-table {
+     background: var(--tertiary-bg);
+     border-radius: 16px;
+     overflow: hidden;
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     box-shadow: var(--shadow-deep);
+ }
+ 
+ .neo-table thead {
+     background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+     backdrop-filter: blur(10px);
+ }
+ 
+ .neo-table th {
+     padding: 20px 16px;
+     font-weight: 600;
+     color: var(--primary-glow);
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+     font-size: 0.875rem;
+     text-shadow: 0 0 10px var(--neon-cyan);
+ }
+ 
+ .neo-table td {
+     padding: 16px;
+     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+     transition: all 0.3s ease;
+     color: var(--text-secondary);
+ }
+ 
+ .neo-table tbody tr:hover {
+     background: rgba(0, 212, 255, 0.05);
+     box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.1);
+ }
+ 
+ .neo-table tbody tr:hover td {
+     color: var(--text-primary);
+     text-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Form Elements
+  * ======================================================================
+  */
+ 
+ /* File path input styling */
+ .neo-upload input[type="text"] {
+     background: rgba(31, 41, 55, 0.8);
+     border: 1px solid rgba(75, 85, 99, 0.6);
+     color: var(--text-primary);
+     font-size: 0.875rem;
+     padding: 0.5rem 0.75rem;
+     border-radius: 0.5rem;
+     transition: all 0.3s ease;
+     backdrop-filter: blur(8px);
+     min-width: 0;
+     flex: 1;
+ }
+ 
+ .neo-upload input[type="text"]:focus {
+     outline: none;
+     border-color: var(--primary-glow);
+     box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+     background: rgba(31, 41, 55, 0.9);
+ }
+ 
+ .neo-upload input[type="text"]::placeholder {
+     color: var(--text-muted);
+     opacity: 0.7;
+ }
+ 
+ /* File path load buttons */
+ .neo-upload button[data-path-load] {
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     border: none;
+     color: white;
+     font-weight: 500;
+     text-transform: uppercase;
+     letter-spacing: 0.025em;
+     transition: all 0.3s ease;
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+     position: relative;
+     overflow: hidden;
+     min-width: 80px;
+     white-space: nowrap;
+     flex-shrink: 0;
+ }
+ 
+ .neo-upload button[data-path-load]:hover {
+     transform: translateY(-2px);
+     box-shadow: 
+         0 8px 25px rgba(0, 0, 0, 0.4),
+         0 0 20px var(--primary-glow);
+ }
+ 
+ .neo-upload button[data-path-load]:active {
+     transform: translateY(0);
+ }
+ 
+ .neo-upload button[data-path-load]:disabled {
+     opacity: 0.6;
+     cursor: not-allowed;
+     transform: none;
+ }
+ 
+ /* Color variations for different file types */
+ .neo-upload[data-step="1"] button[data-path-load],
+ .neo-upload[data-step="2"] button[data-path-load] {
+     background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+ }
+ 
+ .neo-upload[data-step="3"] button[data-path-load],
+ .neo-upload[data-step="4"] button[data-path-load] {
+     background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+ }
+ 
+ .neo-upload[data-step="5"] button[data-path-load] {
+     background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+ }
+ 
+ /* File path section styling */
+ .neo-upload .border-t {
+     border-color: rgba(75, 85, 99, 0.4) !important;
+ }
+ 
+ .neo-upload label {
+     color: var(--text-muted);
+     font-weight: 500;
+ }
+ 
+ /* Disabled state for file path inputs */
+ .neo-upload.disabled input[type="text"] {
+     opacity: 0.5;
+     cursor: not-allowed;
+     background: rgba(55, 65, 81, 0.3);
+ }
+ 
+ .neo-upload.disabled button[data-path-load] {
+     opacity: 0.3;
+     cursor: not-allowed;
+     background: rgba(75, 85, 99, 0.5);
+ }
+ 
+ .neo-upload.disabled button[data-path-load]:hover {
+     transform: none;
+     box-shadow: none;
+ }
+ 
+ /* Checkbox styling */
+ .neo-checkbox {
+     appearance: none;
+     width: 20px;
+     height: 20px;
+     border: 2px solid rgba(0, 212, 255, 0.4);
+     border-radius: 4px;
+     background: rgba(31, 41, 55, 0.8);
+     position: relative;
+     cursor: pointer;
+     transition: all 0.3s ease;
+ }
+ 
+ .neo-checkbox:checked {
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     border-color: var(--primary-glow);
+     box-shadow: 
+         0 0 0 3px rgba(0, 212, 255, 0.2),
+         0 0 10px var(--neon-cyan);
+ }
+ 
+ .neo-checkbox:checked::before {
+     content: '✓';
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     color: #ffffff;
+     font-weight: 700;
+     font-size: 12px;
+     text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+ }
+ 
+ .neo-checkbox:focus {
+     outline: none;
+     box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.4);
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Loading Animation
+  * ======================================================================
+  */
+ .neo-loader {
+     position: relative;
+     width: 80px;
+     height: 80px;
+ }
+ 
+ .neo-loader::before,
+ .neo-loader::after {
+     content: '';
+     position: absolute;
+     border-radius: 50%;
+     animation: pulsate 2s ease-in-out infinite;
+ }
+ 
+ .neo-loader::before {
+     width: 100%;
+     height: 100%;
+     border: 4px solid var(--primary-glow);
+     box-shadow: 
+         0 0 20px var(--neon-cyan),
+         0 0 40px var(--neon-cyan),
+         0 0 60px var(--neon-cyan);
+     animation-delay: 0s;
+ }
+ 
+ .neo-loader::after {
+     width: 60%;
+     height: 60%;
+     top: 20%;
+     left: 20%;
+     border: 3px solid var(--secondary-glow);
+     box-shadow: 
+         0 0 15px var(--neon-purple),
+         0 0 30px var(--neon-purple);
+     animation-delay: 0.5s;
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Animations
+  * ======================================================================
+  */
+ @keyframes textPulse {
+     0%, 100% {
+         text-shadow: 
+             0 0 5px var(--neon-cyan),
+             0 0 10px var(--neon-cyan),
+             0 0 20px var(--neon-cyan);
+     }
+     50% {
+         text-shadow: 
+             0 0 10px var(--neon-cyan),
+             0 0 20px var(--neon-cyan),
+             0 0 30px var(--neon-cyan),
+             0 0 40px var(--neon-cyan);
+     }
+ }
+ 
+ @keyframes numberGlow {
+     0% {
+         text-shadow: 
+             0 0 10px currentColor,
+             0 0 20px currentColor;
+         transform: scale(1);
+     }
+     100% {
+         text-shadow: 
+             0 0 15px currentColor,
+             0 0 30px currentColor,
+             0 0 45px currentColor;
+         transform: scale(1.02);
+     }
+ }
+ 
+ @keyframes pulsate {
+     0% {
+         transform: scale(0.8);
+         opacity: 1;
+     }
+     100% {
+         transform: scale(1.2);
+         opacity: 0;
+     }
+ }
+ 
+ @keyframes shimmer {
+     0% {
+         background-position: -200% 0;
+     }
+     100% {
+         background-position: 200% 0;
+     }
+ }
+ 
+ @keyframes floatUp {
+     0% {
+         opacity: 0;
+         transform: translateY(30px);
+     }
+     100% {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+ 
+ /*
+  * ======================================================================
+  * Enhanced Responsive Design
+  * ======================================================================
+  */
+ @media (max-width: 1024px) {
+     .neo-container {
+         margin: 16px;
+         border-radius: 20px;
+     }
+     
+     .neo-button {
+         padding: 14px 28px;
+         font-size: 15px;
+     }
+ }
+ 
+ @media (max-width: 768px) {
+     .neo-container {
+         margin: 12px;
+         padding: 20px;
+         border-radius: 16px;
+     }
+     
+     .neo-stat-number {
+         font-size: 2rem;
+     }
+     
+     .neo-button {
+         padding: 12px 24px;
+         font-size: 14px;
+     }
+     
+     .neo-upload {
+         padding: 24px 16px;
+     }
+ }
+ 
+ @media (max-width: 480px) {
+     .glow-text-primary {
+         font-size: 1.75rem;
+     }
+     
+     .neo-stat {
+         padding: 16px;
+     }
+     
+     .neo-stat-number {
+         font-size: 1.75rem;
+     }
+ }
+ 
+ /*
+  * ======================================================================
+  * Advanced Utility Classes
+  * ======================================================================
+  */
+ .animate-float-up {
+     animation: floatUp 0.6s ease-out;
+ }
+ 
+ .text-glow-cyan {
+     color: var(--primary-glow);
+     text-shadow: 0 0 10px var(--neon-cyan);
+ }
+ 
+ .text-glow-green {
+     color: var(--success-glow);
+     text-shadow: 0 0 10px var(--neon-green);
+ }
+ 
+ .text-glow-purple {
+     color: var(--secondary-glow);
+     text-shadow: 0 0 10px var(--neon-purple);
+ }
+ 
+ .border-glow {
+     border: 1px solid rgba(0, 212, 255, 0.3);
+     box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+ }
+ 
+ .bg-glass {
+     background: rgba(255, 255, 255, 0.05);
+     backdrop-filter: blur(20px);
+     border: 1px solid rgba(255, 255, 255, 0.1);
+ }
+ 
+ /*
+  * ======================================================================
+  * Enhanced Tailwind Overrides
+  * ======================================================================
+  */
+ .bg-gray-50 { background: var(--tertiary-bg) !important; }
+ .bg-gray-100 { background: rgba(255, 255, 255, 0.05) !important; }
+ .bg-gray-800 { background: var(--secondary-bg) !important; }
+ .bg-gray-900 { background: var(--primary-bg) !important; }
+ 
+ .text-gray-300 { color: var(--text-secondary) !important; }
+ .text-gray-400 { color: var(--text-muted) !important; }
+ .text-gray-500 { color: var(--text-muted) !important; }
+ .text-gray-600 { color: #64748b !important; }
+ .text-gray-700 { color: #475569 !important; }
+ .text-gray-800 { color: var(--text-secondary) !important; }
+ .text-gray-900 { color: var(--text-primary) !important; }
+ 
+ .text-cyan-400 { color: var(--primary-glow) !important; }
+ .text-blue-400 { color: #60a5fa !important; }
+ .text-green-400 { color: var(--success-glow) !important; }
+ .text-purple-400 { color: var(--secondary-glow) !important; }
+ .text-red-400 { color: var(--error-glow) !important; }
+ .text-yellow-400 { color: var(--warning-glow) !important; }
+ 
+ .border-gray-600 { border-color: rgba(255, 255, 255, 0.1) !important; }
+ .border-cyan-500 { border-color: rgba(0, 212, 255, 0.3) !important; }
+ 
+ .divide-gray-600 > :not([hidden]) ~ :not([hidden]) {
+     border-color: rgba(255, 255, 255, 0.05) !important;
+ }
+ 
+ .shadow-xl { box-shadow: var(--shadow-deep) !important; }
+ .shadow-2xl { 
+     box-shadow: 
+         var(--shadow-deep),
+         0 0 20px rgba(0, 212, 255, 0.1) !important; 
+ }
+ 
+ /* Legacy compatibility - replace @extend with actual classes */
+ .glow-text { 
+     color: var(--primary-glow);
+     text-shadow: 
+         0 0 5px var(--neon-cyan),
+         0 0 10px var(--neon-cyan),
+         0 0 20px var(--neon-cyan),
+         0 0 40px var(--neon-cyan);
+     animation: textPulse 3s ease-in-out infinite;
+     font-weight: 700;
+     letter-spacing: -0.02em;
+ }
+ 
+ .glow-box { 
+     background: var(--secondary-bg);
+     backdrop-filter: blur(20px);
+     border-radius: 24px;
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     box-shadow: 
+         var(--shadow-deep),
+         var(--shadow-glow),
+         var(--shadow-inset);
+     position: relative;
+     overflow: hidden;
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ 
+ .glow-box::before {
+     content: '';
+     position: absolute;
+     top: 0;
+     left: 0;
+     right: 0;
+     height: 1px;
+     background: linear-gradient(90deg, transparent, var(--primary-glow), transparent);
+     opacity: 0.5;
+ }
+ 
+ .glow-box:hover {
+     transform: translateY(-8px);
+     box-shadow: 
+         0 35px 70px -12px rgba(0, 0, 0, 0.9),
+         0 0 30px var(--neon-cyan),
+         0 0 60px rgba(0, 212, 255, 0.2),
+         var(--shadow-inset);
+     border-color: rgba(0, 212, 255, 0.3);
+ }
+ 
+ .glow-button { 
+     background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+     border: none;
+     border-radius: 16px;
+     padding: 16px 32px;
+     font-family: inherit;
+     font-weight: 600;
+     font-size: 16px;
+     color: #ffffff;
+     cursor: pointer;
+     position: relative;
+     overflow: hidden;
+     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+     box-shadow: 
+         0 8px 32px rgba(0, 212, 255, 0.3),
+         0 0 0 1px rgba(255, 255, 255, 0.1);
+     text-transform: uppercase;
+     letter-spacing: 0.5px;
+ }
+ 
+ .glow-stat { 
+     background: var(--tertiary-bg);
+     border-radius: 20px;
+     padding: 24px;
+     text-align: center;
+     position: relative;
+     overflow: hidden;
+     border: 1px solid rgba(255, 255, 255, 0.1);
+     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ 
+ .glow-number { 
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-shadow: 
+        0 0 10px currentColor,
+        0 0 20px currentColor,
+        0 0 30px currentColor;
+    animation: numberGlow 2s ease-in-out infinite alternate;
+}
+
+/* Custom background colors for comparison panels */
+.bg-gray-25 { 
+    background-color: #fafafa; 
+}
+
+.bg-blue-25 { 
+    background-color: #f0f8ff; 
+}
+
+.bg-green-25 { 
+    background-color: #f0fff4; 
+}
+
+/* Dark theme highlighting for mismatched cells */
+.mismatch-cell-dark {
+    background: #fde047 !important;
+    border-left: 3px solid #fbbf24 !important;
+    color: #1f2937 !important;
+    position: relative;
+}
+
+/* Dark theme row highlighting for mismatched rows */
+.mismatch-row-dark {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde047 100%) !important;
+    border-left: 2px solid #fbbf24 !important;
+    color: #1f2937 !important;
+}
+
+/* Dark theme match highlighting */
+.match-cell-dark {
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%) !important;
+    border-left: 2px solid #22c55e !important;
+}
+
+.match-row-dark {
+    background: linear-gradient(135deg, #052e16 0%, #14532d 100%) !important;
+}
+
+/* Dark theme custom backgrounds */
+.bg-gray-850 {
+    background-color: #1f2937;
+}
+
+/* Ensure exact row height matching */
+.comparison-row {
+    height: 40px;
+    min-height: 40px;
+    max-height: 40px;
+}
+
+/* Synchronized scroll containers */
+.sync-scroll-container {
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+}
+
+.sync-scroll-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.sync-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sync-scroll-container::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 4px;
+}
+
+.sync-scroll-container::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+}
+
+/*
+ * ======================================================================
+ * Side-by-Side Comparison Styles
+ * ======================================================================
+ */
+
+/* Side-by-side comparison container */
+.side-by-side-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    min-height: 400px;
+}
+
+/* File panel styling */
+.file-panel {
+    background: var(--tertiary-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+}
+
+/* Sticky headers for side-by-side */
+.file-panel-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(124, 58, 237, 0.2) 100%);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.file-panel-header.file1 {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+}
+
+.file-panel-header.file2 {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%);
+}
+
+/* Scrollable data area */
+.file-panel-data {
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.3) transparent;
+}
+
+.file-panel-data::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.file-panel-data::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.file-panel-data::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.3);
+    border-radius: 3px;
+}
+
+.file-panel-data::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.5);
+}
+
+/* Cell mismatch highlighting for side-by-side */
+.cell-mismatch {
+    background: rgba(253, 224, 71, 0.3) !important;
+    border: 1px solid rgba(251, 191, 36, 0.6) !important;
+    box-shadow: 
+        0 0 0 1px rgba(251, 191, 36, 0.4),
+        inset 0 0 10px rgba(251, 191, 36, 0.2) !important;
+    position: relative;
+}
+
+.cell-mismatch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(251, 191, 36, 0.1) 50%, transparent 70%);
+    animation: mismatchPulse 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Account ID/Number mismatch highlighting */
+.account-mismatch-row {
+    border-left: 4px solid rgba(251, 191, 36, 0.8) !important;
+    background: rgba(251, 191, 36, 0.1) !important;
+}
+
+/* Gap row styling */
+.gap-row {
+    background: rgba(107, 114, 128, 0.2) !important;
+    border-top: 2px solid rgba(107, 114, 128, 0.5);
+    border-bottom: 2px solid rgba(107, 114, 128, 0.5);
+    height: 30px;
+    min-height: 30px;
+}
+
+.gap-row td {
+    padding: 8px 12px !important;
+    text-align: center;
+    font-style: italic;
+    color: rgba(156, 163, 175, 0.8);
+    font-size: 0.75rem;
+}
+
+/* Missing row styling */
+.missing-row {
+    background: rgba(253, 224, 71, 0.3) !important;
+    border-left: 4px solid rgba(251, 191, 36, 0.8) !important;
+}
+
+.missing-row td {
+    color: rgba(92, 92, 92, 0.9);
+    font-style: italic;
+    text-align: center;
+}
+
+/* Matched cell styling */
+.cell-match {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Row highlighting for better visual alignment */
+.comparison-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.comparison-table tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+.comparison-table tbody tr:hover {
+    background: rgba(0, 212, 255, 0.05) !important;
+    box-shadow: inset 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* Side-by-side header alignment */
+.aligned-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+}
+
+.aligned-header th {
+    padding: 12px 16px;
+    min-width: 100px;
+    text-align: left;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive adjustments for side-by-side */
+@media (max-width: 1024px) {
+    .side-by-side-comparison {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .file-panel {
+        height: 400px;
+    }
+}
+
+/* Mismatch pulse animation */
+@keyframes mismatchPulse {
+    0%, 100% {
+        opacity: 0.1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Button state styling for controls */
+.control-button-active {
+    background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%) !important;
+    box-shadow: 0 0 15px var(--neon-cyan) !important;
+}
+
+.control-button-inactive {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%) !important;
+    color: #9ca3af !important;
+    box-shadow: none !important;
+}
+
+/* Legend styling improvements */
+.comparison-legend {
+    background: rgba(31, 41, 55, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(75, 85, 99, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* File stats styling */
+.file-stats {
+    font-size: 0.75rem;
+    color: rgba(226, 232, 240, 0.8);
+    font-weight: 500;
+}
+
+/* Improved table cell styling for side-by-side */
+.side-by-side-cell {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.side-by-side-cell:hover {
+    background: rgba(0, 212, 255, 0.1) !important;
+    white-space: normal;
+    word-wrap: break-word;
+    max-width: none;
+    z-index: 5;
+    position: relative;
+}
+
+/* ======================================================================
+ * Enhanced Side-by-Side Comparison Styles
+ * ====================================================================== */
+
+/* Enhanced gap row styling */
+.gap-row {
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.1) 0%, rgba(245, 158, 11, 0.2) 50%, rgba(245, 158, 11, 0.1) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    height: 40px !important;
+}
+
+.gap-row td {
+    border: none !important;
+    font-weight: 500;
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+/* Enhanced missing row styling */
+.missing-row {
+    background: linear-gradient(90deg, rgba(253, 224, 71, 0.15) 0%, rgba(253, 224, 71, 0.25) 50%, rgba(253, 224, 71, 0.15) 100%);
+    border-left: 4px solid #fbbf24;
+}
+
+.missing-row td {
+    color: #5c5c5c !important;
+    font-weight: 500;
+}
+
+/* Enhanced cell mismatch highlighting */
+.cell-mismatch {
+    background: linear-gradient(135deg, rgba(253, 224, 71, 0.4) 0%, rgba(253, 224, 71, 0.5) 100%) !important;
+    border: 1px solid #fbbf24 !important;
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.3), inset 0 1px 2px rgba(251, 191, 36, 0.2);
+    position: relative;
+}
+
+.cell-mismatch::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Account mismatch row styling */
+.account-mismatch-row {
+    border-left: 4px solid #eab308 !important;
+    background: rgba(234, 179, 8, 0.05);
+}
+
+/* Sticky header improvements */
+#file1Headers, #file2Headers {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+
+/* Scroll area improvements */
+#file1ScrollArea, #file2ScrollArea {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.5) rgba(31, 41, 55, 0.3);
+}
+
+/* Row height consistency */
+tbody tr {
+    min-height: 32px;
+}
+
+tbody tr.gap-row {
+    min-height: 40px;
+}
+
+/* Text alignment and spacing */
+.side-by-side-comparison table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.side-by-side-comparison th,
+.side-by-side-comparison td {
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* Synchronized scrolling indicator */
+.scroll-sync-active {
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+}
+
+/* Improved hover effects for data rows */
+tr:hover td {
+    background: rgba(59, 130, 246, 0.05) !important;
+    transition: background-color 0.15s ease;
+}
+
+/* Enhanced table borders */
+.side-by-side-comparison table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.side-by-side-comparison td,
+.side-by-side-comparison th {
+    border-right: 1px solid rgba(107, 114, 128, 0.2);
+}
+
+.side-by-side-comparison td:last-child,
+.side-by-side-comparison th:last-child {
+    border-right: none;
+}
+
+/* ======================================================================
+ * Joint Side-by-Side View Styles
+ * ====================================================================== */
+
+/* Joint view column alternating colors */
+.joint-view-file1-col {
+    background: rgba(6, 182, 212, 0.05);
+    border-right: 1px solid rgba(6, 182, 212, 0.2);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.joint-view-file2-col {
+    background: rgba(34, 197, 94, 0.05);
+    border-right: 1px solid rgba(34, 197, 94, 0.2);
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* Enhanced column headers for joint view */
+.joint-view-header-file1 {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.1) 100%);
+    border-right: 2px solid rgba(6, 182, 212, 0.4);
+}
+
+.joint-view-header-file2 {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.1) 100%);
+}
+
+/* Joint view missing data styling */
+.joint-missing-file1 {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+.joint-missing-file2 {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+/* Enhanced account mismatch warning for joint view */
+.joint-account-mismatch {
+    background: linear-gradient(90deg, 
+        rgba(245, 158, 11, 0.1) 0%, 
+        rgba(245, 158, 11, 0.2) 25%, 
+        rgba(245, 158, 11, 0.3) 50%, 
+        rgba(245, 158, 11, 0.2) 75%, 
+        rgba(245, 158, 11, 0.1) 100%);
+    border: 2px solid rgba(245, 158, 11, 0.4);
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+/* Simple clean mismatch highlighting */
+.joint-cell-mismatch-file1 {
+    background: #fde047 !important;
+    color: #1f2937 !important;
+    font-weight: 500;
+}
+
+.joint-cell-mismatch-file2 {
+    background: #fde047 !important;
+    color: #1f2937 !important;
+    font-weight: 500;
+}
+
+/* Simple "Missing" text styling */
+.data-mismatch-indicator {
+    color: #ffffff !important;
+    font-weight: 500;
+    font-size: 11px;
+}
+
+/* Intermediate Comparison Column Styles */
+.intermediate-comparison-column {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(167, 139, 250, 0.05));
+    border-left: 2px solid rgba(139, 92, 246, 0.3);
+    border-right: 2px solid rgba(139, 92, 246, 0.3);
+}
+
+.intermediate-comparison-header {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(167, 139, 250, 0.1));
+    border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.intermediate-match {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+    color: #22c55e;
+}
+
+.intermediate-partial {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));
+    color: #fbbf24;
+}
+
+.intermediate-mismatch {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+    color: #ef4444;
+}
+
+.intermediate-missing {
+    background: linear-gradient(135deg, rgba(156, 163, 175, 0.15), rgba(156, 163, 175, 0.05));
+    color: #9ca3af;
+}
+
+/* Improved hover effects for joint view */
+.joint-view tbody tr:hover .joint-view-file1-col {
+    background: rgba(6, 182, 212, 0.15);
+}
+
+.joint-view tbody tr:hover .joint-view-file2-col {
+    background: rgba(34, 197, 94, 0.15);
+}
+
+/* Professional table styling */
+.comparison-table {
+    border-spacing: 0;
+    width: 100%;
+    table-layout: fixed;
+    max-width: 100%;
+}
+
+.comparison-table th,
+.comparison-table td {
+    border-right: 1px solid rgba(107, 114, 128, 0.2);
+    text-align: left;
+    vertical-align: middle;
+    padding: 3px 6px;
+}
+
+.comparison-table th {
+    overflow: visible;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.1;
+}
+
+.comparison-table td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.comparison-table th:last-child,
+.comparison-table td:last-child {
+    border-right: none;
+}
+
+/* Account ID and Number specific styling */
+.account-column {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+    font-size: 9px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.2px;
+    width: 140px !important;
+    max-width: 140px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Professional text rendering */
+.professional-text {
+    font-size: 10px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #e2e8f0;
+}
+
+/* Better scrollbar for horizontal scrolling */
+.comparison-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.comparison-container::-webkit-scrollbar-track {
+    background: rgba(31, 41, 55, 0.5);
+    border-radius: 4px;
+}
+
+.comparison-container::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.5);
+    border-radius: 4px;
+}
+
+.comparison-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.7);
+}
+
+/* Responsive column widths */
+.comparison-table th:nth-child(1),
+.comparison-table td:nth-child(1) { width: 11%; } /* Account Number */
+.comparison-table th:nth-child(2),
+.comparison-table td:nth-child(2) { width: 11%; } /* Account Holder Name */
+.comparison-table th:nth-child(3),
+.comparison-table td:nth-child(3) { width: 9%; }  /* Last Update Date */
+.comparison-table th:nth-child(4),
+.comparison-table td:nth-child(4) { width: 8%; }  /* Status */
+.comparison-table th:nth-child(5),
+.comparison-table td:nth-child(5) { width: 9%; }  /* Balance */
+.comparison-table th:nth-child(6),
+.comparison-table td:nth-child(6) { width: 11%; } /* Account Holder Name */
+.comparison-table th:nth-child(7),
+.comparison-table td:nth-child(7) { width: 11%; } /* Account ID */
+.comparison-table th:nth-child(8),
+.comparison-table td:nth-child(8) { width: 9%; }  /* Balance */
+.comparison-table th:nth-child(9),
+.comparison-table td:nth-child(9) { width: 8%; }  /* Status */
+.comparison-table th:nth-child(10),
+.comparison-table td:nth-child(10) { width: 9%; } /* Date */
+
+/* Compact text for better fit */
+.comparison-table {
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+/* Header specific styling */
+.comparison-table th {
+    height: auto;
+    min-height: 40px;
+    vertical-align: top;
+}
+
+.comparison-table th span {
+    display: block;
+    word-break: break-word;
+    hyphens: auto;
+}
+
+/*
+ * ======================================================================
+ * Summary Button Styles - Glowing Interactive Cards
+ * ======================================================================
+ */
+
+.summary-button-container {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+.summary-button {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transform: translateZ(0);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Animated glow effect */
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+}
+
+.summary-button:hover {
+    transform: translateY(-8px) scale(1.05) rotateX(5deg);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.6),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    animation-play-state: paused;
+}
+
+.summary-button:active {
+    transform: translateY(-4px) scale(1.02);
+    transition: all 0.1s ease;
+}
+
+.summary-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    animation: iconFloat 2s ease-in-out infinite alternate;
+}
+
+.summary-label {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.summary-value {
+    font-size: 1.875rem;
+    font-weight: 800;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: valueGlow 2s ease-in-out infinite alternate;
+}
+
+/* Pulse glow animation */
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 
+            0 8px 32px rgba(0, 0, 0, 0.4),
+            0 0 20px var(--shadow-color, rgba(0, 212, 255, 0.3)),
+            0 0 0 1px rgba(255, 255, 255, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    100% {
+        box-shadow: 
+            0 8px 32px rgba(0, 0, 0, 0.4),
+            0 0 40px var(--shadow-color, rgba(0, 212, 255, 0.5)),
+            0 0 0 1px rgba(255, 255, 255, 0.05),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Icon floating animation */
+@keyframes iconFloat {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    }
+    100% {
+        transform: translateY(-4px) rotate(2deg);
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+    }
+}
+
+/* Value glow animation */
+@keyframes valueGlow {
+    0% {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    100% {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Individual button shadow colors */
+.summary-button.shadow-cyan-500\/50 {
+    --shadow-color: rgba(6, 182, 212, 0.5);
+}
+
+.summary-button.shadow-green-500\/50 {
+    --shadow-color: rgba(34, 197, 94, 0.5);
+}
+
+.summary-button.shadow-red-500\/50 {
+    --shadow-color: rgba(239, 68, 68, 0.5);
+}
+
+.summary-button.shadow-yellow-500\/50 {
+    --shadow-color: rgba(245, 158, 11, 0.5);
+}
+
+/* Enhanced hover effects for each button type */
+.summary-button.bg-gradient-to-br.from-cyan-600:hover {
+    background: linear-gradient(135deg, #0891b2, #1e40af, #3b82f6);
+    --shadow-color: rgba(6, 182, 212, 0.7);
+}
+
+.summary-button.bg-gradient-to-br.from-green-600:hover {
+    background: linear-gradient(135deg, #16a34a, #059669, #0d9488);
+    --shadow-color: rgba(34, 197, 94, 0.7);
+}
+
+.summary-button.bg-gradient-to-br.from-red-600:hover {
+    background: linear-gradient(135deg, #dc2626, #e11d48, #be185d);
+    --shadow-color: rgba(239, 68, 68, 0.7);
+}
+
+.summary-button.bg-gradient-to-br.from-yellow-600:hover {
+    background: linear-gradient(135deg, #d97706, #ea580c, #dc2626);
+    --shadow-color: rgba(245, 158, 11, 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .summary-button {
+        padding: 1rem;
+    }
+    
+    .summary-icon {
+        font-size: 2rem;
+    }
+    
+    .summary-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+    .summary-button,
+    .summary-icon,
+    .summary-value {
+        animation: none;
+    }
+    
+    .summary-button:hover {
+        transform: none;
+    }
+}
